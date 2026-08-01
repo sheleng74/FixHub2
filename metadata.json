@@ -1,0 +1,8 @@
+{
+  "name": "Remix FixHub Home Labs 3.0",
+  "description": "A modern, high-converting, single-page website for FixHub Home Labs, an electronics panel repair centre based in Tlokweng, Gaborone, Botswana.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
