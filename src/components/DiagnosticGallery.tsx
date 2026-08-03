@@ -62,7 +62,12 @@ export default function DiagnosticGallery() {
       <ScrollReveal delay={0.2}>
         <Marquee className="pb-8 pt-4" pauseOnHover={true} fade={true} duration={40}>
           {faults.map((fault, index) => (
-            <div key={index} className="w-64 mx-3 shrink-0 group relative cursor-crosshair">
+            <div 
+              key={index} 
+              tabIndex={0}
+              onClick={(e) => e.currentTarget.focus()}
+              className="w-64 mx-3 shrink-0 group relative cursor-crosshair focus:outline-none touch-manipulation"
+            >
               {/* Badge */}
               <div className="bg-white text-brand-dark text-xs font-bold uppercase tracking-wider py-2 px-4 text-center border-b-2 border-brand-primary">
                 {fault.name}
@@ -78,7 +83,7 @@ export default function DiagnosticGallery() {
                 <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-20 h-2 bg-gray-700 rounded-t"></div>
 
                 {/* Hover Reveal Overlay */}
-                <div className="absolute inset-0 bg-brand-primary/95 text-white p-4 flex flex-col justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="absolute inset-0 bg-brand-primary/95 text-white p-4 flex flex-col justify-center opacity-0 group-hover:opacity-100 group-focus:opacity-100 group-active:opacity-100 transition-opacity duration-300">
                   <p className="text-sm font-semibold leading-snug">{fault.description}</p>
                 </div>
               </div>

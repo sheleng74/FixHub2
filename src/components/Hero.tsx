@@ -53,7 +53,7 @@ export default function Hero() {
       {/* The large banner text at the bottom */}
       <div className="w-full relative z-10 mt-16 pt-12 pb-4 border-t border-gray-100 bg-white/50 backdrop-blur-sm">
          <ScrollReveal delay={0.4}>
-           <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading text-left text-brand-dark max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+           <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading text-center text-brand-dark max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
              The Right Fix Changes Everything
            </h2>
          </ScrollReveal>

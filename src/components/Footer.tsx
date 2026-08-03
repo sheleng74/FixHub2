@@ -41,16 +41,12 @@ export default function Footer() {
           {/* QR Code Placeholder */}
           <div>
             <h4 className="font-heading text-white mb-6 tracking-wider">BOOK NOW</h4>
-            <div className="bg-white p-4 rounded-xl inline-block relative">
-               <div className="w-24 h-24 bg-gray-200 grid grid-cols-5 gap-1 p-1 rounded-lg">
-                 {/* Decorative mock QR */}
-                 {Array.from({length: 25}).map((_, i) => (
-                   <div key={i} className={`bg-brand-dark rounded-sm ${Math.random() > 0.5 ? 'opacity-100' : 'opacity-0'}`}></div>
-                 ))}
-                 <div className="absolute inset-0 m-auto w-6 h-6 bg-brand-primary rounded flex items-center justify-center">
-                    <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" /></svg>
-                 </div>
-               </div>
+            <div className="bg-white p-3 rounded-xl inline-block relative shadow-lg">
+              <img 
+                src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://wa.me/26775654988" 
+                alt="WhatsApp QR Code" 
+                className="w-24 h-24 object-contain"
+              />
             </div>
             <p className="text-white/60 text-xs mt-3">Scan to open WhatsApp</p>
           </div>

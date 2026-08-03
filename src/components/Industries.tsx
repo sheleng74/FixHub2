@@ -21,7 +21,9 @@ export default function Industries() {
             {industries.map((industry, i) => (
               <div 
                 key={i}
-                className="mx-2 shrink-0 bg-white border border-gray-200 text-brand-dark font-semibold px-6 py-3 rounded-full shadow-sm hover:bg-brand-primary hover:text-white hover:border-brand-primary hover:scale-105 hover:shadow-md transition-all duration-300 cursor-default"
+                tabIndex={0}
+                onClick={(e) => e.currentTarget.focus()}
+                className="mx-2 shrink-0 bg-white border border-gray-200 text-brand-dark font-semibold px-6 py-3 rounded-full shadow-sm hover:bg-brand-primary hover:text-white hover:border-brand-primary hover:scale-105 hover:shadow-md focus:bg-brand-primary focus:text-white focus:border-brand-primary focus:scale-105 focus:shadow-md transition-all duration-300 cursor-default focus:outline-none touch-manipulation"
               >
                 {industry}
               </div>
