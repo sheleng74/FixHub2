@@ -1,7 +1,17 @@
+import { useState, useEffect } from 'react';
 import ScrollReveal from './ScrollReveal';
 import { Marquee } from './ui/marquee';
 
 export default function Industries() {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [isTouch, setIsTouch] = useState(false);
+
+  useEffect(() => {
+    const handleTouch = () => setIsTouch(true);
+    window.addEventListener('touchstart', handleTouch, { passive: true, once: true });
+    return () => window.removeEventListener('touchstart', handleTouch);
+  }, []);
+
   const industries = [
     "Advertising Companies", "Billboard Operators", "Retail Businesses",
     "Shopping Centres", "Educational Institutions", "Government Departments",
@@ -17,13 +27,13 @@ export default function Industries() {
         </ScrollReveal>
         
         <div className="w-full mx-auto overflow-hidden">
-          <Marquee className="py-4" pauseOnHover={true} fade={true} duration={30}>
+          <Marquee className="py-4" pauseOnHover={!isTouch} pause={activeIndex !== null} fade={true} duration={30}>
             {industries.map((industry, i) => (
               <div 
                 key={i}
-                tabIndex={0}
-                onClick={(e) => e.currentTarget.focus()}
-                className="mx-2 shrink-0 bg-white border border-gray-200 text-brand-dark font-semibold px-6 py-3 rounded-full shadow-sm hover:bg-brand-primary hover:text-white hover:border-brand-primary hover:scale-105 hover:shadow-md focus:bg-brand-primary focus:text-white focus:border-brand-primary focus:scale-105 focus:shadow-md transition-all duration-300 cursor-default focus:outline-none touch-manipulation"
+                onClick={() => setActiveIndex(activeIndex === i ? null : i)}
+                onMouseLeave={() => !isTouch && setActiveIndex(null)}
+                className={`mx-2 shrink-0 bg-white border font-semibold px-6 py-3 rounded-full transition-all duration-300 cursor-default focus:outline-none touch-manipulation ${activeIndex === i ? 'bg-brand-primary text-white border-brand-primary scale-105 shadow-md' : 'border-gray-200 text-brand-dark shadow-sm md:hover:bg-brand-primary md:hover:text-white md:hover:border-brand-primary md:hover:scale-105 md:hover:shadow-md'}`}
               >
                 {industry}
               </div>

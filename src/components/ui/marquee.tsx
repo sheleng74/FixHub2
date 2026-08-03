@@ -8,6 +8,7 @@ interface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
   duration?: number;
   pauseOnHover?: boolean;
+  pause?: boolean;
   direction?: "left" | "right" | "up" | "down";
   fade?: boolean;
   fadeAmount?: number;
@@ -18,6 +19,7 @@ export function Marquee({
   className,
   duration = 20,
   pauseOnHover = false,
+  pause = false,
   direction = "left",
   fade = true,
   fadeAmount = 10,
@@ -116,7 +118,7 @@ export function Marquee({
           className={cn(
             "marquee-scroller flex shrink-0",
             isVertical && "flex-col",
-            isPaused && "paused",
+            (isPaused || pause) && "paused",
           )}
         >
           {items.map((item, index) => (

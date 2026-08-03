@@ -19,7 +19,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo Section */}
-          <div className="flex items-center gap-3">
+          <a href="#" className="flex items-center gap-3 hover:opacity-90 transition-opacity outline-none rounded-lg p-1 -ml-1">
             <img src="https://i.imgur.com/huSKO9T.png" alt="FixHub Home Labs" className="w-12 h-12 sm:w-14 sm:h-14 object-contain" />
             <div className="flex flex-col">
               <span className="font-heading text-xl sm:text-2xl text-brand-dark leading-none tracking-tight">
@@ -29,7 +29,7 @@ export default function Navbar() {
                 Home Labs
               </span>
             </div>
-          </div>
+          </a>
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-8">

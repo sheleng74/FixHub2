@@ -1,7 +1,17 @@
+import { useState, useEffect } from 'react';
 import ScrollReveal from './ScrollReveal';
 import { Marquee } from './ui/marquee';
 
 export default function DiagnosticGallery() {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [isTouch, setIsTouch] = useState(false);
+
+  useEffect(() => {
+    const handleTouch = () => setIsTouch(true);
+    window.addEventListener('touchstart', handleTouch, { passive: true, once: true });
+    return () => window.removeEventListener('touchstart', handleTouch);
+  }, []);
+
   const faults = [
     {
       name: "LINES",
@@ -60,12 +70,12 @@ export default function DiagnosticGallery() {
 
       {/* Horizontal Scroll Area */}
       <ScrollReveal delay={0.2}>
-        <Marquee className="pb-8 pt-4" pauseOnHover={true} fade={true} duration={40}>
+        <Marquee className="pb-8 pt-4" pauseOnHover={!isTouch} pause={activeIndex !== null} fade={true} duration={40}>
           {faults.map((fault, index) => (
             <div 
               key={index} 
-              tabIndex={0}
-              onClick={(e) => e.currentTarget.focus()}
+              onClick={() => setActiveIndex(activeIndex === index ? null : index)}
+              onMouseLeave={() => !isTouch && setActiveIndex(null)}
               className="w-64 mx-3 shrink-0 group relative cursor-crosshair focus:outline-none touch-manipulation"
             >
               {/* Badge */}
@@ -83,7 +93,7 @@ export default function DiagnosticGallery() {
                 <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-20 h-2 bg-gray-700 rounded-t"></div>
 
                 {/* Hover Reveal Overlay */}
-                <div className="absolute inset-0 bg-brand-primary/95 text-white p-4 flex flex-col justify-center opacity-0 group-hover:opacity-100 group-focus:opacity-100 group-active:opacity-100 transition-opacity duration-300">
+                <div className={`absolute inset-0 bg-brand-primary/95 text-white p-4 flex flex-col justify-center transition-opacity duration-300 ${activeIndex === index ? 'opacity-100' : 'opacity-0 md:group-hover:opacity-100'}`}>
                   <p className="text-sm font-semibold leading-snug">{fault.description}</p>
                 </div>
               </div>
